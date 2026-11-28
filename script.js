@@ -1,4 +1,3 @@
-// ================= DATA =================
 const STORAGE_KEY = "ideahub_data_v1";
 const LIKED_KEY   = "ideahub_liked_v1";
 const CATEGORIES  = ["All", "Technology", "Health", "Education", "Environment", "Business", "Social Impact"];
