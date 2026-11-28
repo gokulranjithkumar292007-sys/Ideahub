@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head></head>
+    <title>IdeaHub Student Innovation Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand"><span class="brand-icon">💡</span>IdeaHub</a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#explore">Explore</a>
+                <a href="#share">Share Idea</a>
+                <a href="#how">How it works</a>
+            </nav>
+            <a href="#share" class="btn btn-primary btn-sm">Post an Idea</a>
+        </div>
+    </header>
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <span class="pill">Student Innovation Platform</span>
+            <h1>Turn your ideas into <span class="accent">real projects</span></h1>
+            <p class="hero-text">
+                Share your innovations, showcase prototypes, get honest feedback
+                and find teammates to build with.
+            </p>
+            <div class="hero-actions">
+                <a href="#share" class="btn btn-primary">Share your idea</a>
+                <a href="#explore" class="btn btn-light">Explore ideas</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><strong id="statIdeas">0</strong><span>Ideas shared</span></div>
+                <div class="stat"><strong id="statFeedback">0</strong><span>Feedback given</span></div>
+                <div class="stat"><strong id="statCollabs">0</strong><span>Collaboration requests</span></div>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="explore">
+        <div class="container">
+            <div class="section-head">
+                <h2>Explore Ideas</h2>
+                <p>Browse what other students are building and add your feedback.</p>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="searchBox" placeholder="Search ideas by title, skill or keyword...">
+                <div class="chips" id="chips"></div>
+            </div>
+
+            <div class="grid" id="ideaGrid"></div>
+            <p class="empty hidden" id="emptyMsg">No ideas match your search. Try another keyword or category.</p>
+        </div>
+    </section>
+    <section class="section section-alt" id="share">
+        <div class="container narrow">
+            <div class="section-head">
+                <h2>Share Your Idea</h2>
+                <p>Describe your idea clearly so others can understand it and help you.</p>
+            </div>
+
+            <form class="form-card" id="ideaForm" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="title">Idea title</label>
+                        <input type="text" id="title" placeholder="e.g. Smart Attendance using Face Recognition">
+                        <span class="err" id="e_title"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="author">Your name</label>
+                        <input type="text" id="author" placeholder="Full name">
+                        <span class="err" id="e_author"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">Select category</option>
+                            <option>Technology</option>
+                            <option>Health</option>
+                            <option>Education</option>
+                            <option>Environment</option>
+                            <option>Business</option>
+                            <option>Social Impact</option>
+                        </select>
+                        <span class="err" id="e_category"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="link">Prototype link <small>(optional)</small></label>
+                        <input type="url" id="link" placeholder="https://github.com/you/project">
+                        <span class="err" id="e_link"></span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="desc">Description</label>
+                        <textarea id="desc" rows="5" placeholder="What problem does it solve? How does it work?"></textarea>
+                        <span class="err" id="e_desc"></span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="skills">Skills needed <small>(comma separated, optional)</small></label>
+                        <input type="text" id="skills" placeholder="e.g. Python, UI design, Arduino">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Publish Idea</button>
+            </form>
+        </div>
+    </section>
+
+   
+    <section class="section" id="how">
+        <div class="container">
+            <div class="section-head">
+                <h2>How IdeaHub Works</h2>
+                <p>Three simple steps from idea to team.</p>
+            </div>
+            <div class="steps">
+                <div class="step"><div class="step-no">1</div><h3>Share</h3><p>Post your idea with a short description and an optional prototype link.</p></div>
+                <div class="step"><div class="step-no">2</div><h3>Get feedback</h3><p>Other students review your idea and suggest improvements.</p></div>
+                <div class="step"><div class="step-no">3</div><h3>Collaborate</h3><p>Find teammates with the skills you need and build it together.</p></div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <p><strong>IdeaHub</strong> Student Innovation Platform</p>
+            <p class="muted">© 2026 IdeaHub. Built by students, for students.</p>
+        </div>
+    </footer>
+    <div class="modal hidden" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
